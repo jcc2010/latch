@@ -1,0 +1,6 @@
+.build/
+*.mov
+build/
+spike/frames/
+.superpowers/
+.DS_Store

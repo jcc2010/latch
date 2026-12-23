@@ -1,0 +1,29 @@
+#!/bin/bash
+# Build and sign build/Latch.app. With --install, also replace /Applications/Latch.app.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+identity=$(security find-identity -v -p codesigning | awk '/Developer ID Application/ {print $2; exit}')
+if [ -z "$identity" ]; then
+  echo "No 'Developer ID Application' signing identity found. Not building an unsigned app." >&2
+  exit 1
+fi
+
+swift build -c release --product Latch
+app=build/Latch.app
+rm -rf "$app"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Library/LaunchAgents"
+cp "$(swift build -c release --show-bin-path)/Latch" "$app/Contents/MacOS/Latch"
+cp Resources/Info.plist "$app/Contents/Info.plist"
+cp Resources/com.wyome.latch.agent.plist "$app/Contents/Library/LaunchAgents/"
+codesign --force --options runtime --sign "$identity" "$app"
+codesign --verify --strict "$app"
+echo "Built $app"
+
+if [ "${1:-}" = "--install" ]; then
+  launchctl bootout "gui/$UID/com.wyome.latch.agent" 2>/dev/null || true
+  pkill -f '^/Applications/Latch.app/Contents/MacOS/Latch' || true
+  rm -rf /Applications/Latch.app
+  ditto "$app" /Applications/Latch.app
+  echo "Installed /Applications/Latch.app. Open it to start Latch."
+fi
