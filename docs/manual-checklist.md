@@ -28,9 +28,9 @@ count frames that show app content: none on launch, at most one on activation. R
 | 20 | Untick an app while it is locked and hidden | It opens with no prompt | |
 | 21 | Choose Settings… and Quit; cancel each | Nothing opens; Latch keeps running | |
 | 22 | Leave Settings open and lock the screen | Settings are closed after unlocking | |
-| 23 | Quit Latch, passing Touch ID | It stays gone | |
-| 24 | Open Latch again, log out and in, with a protected login item | Latch is running and the login item prompts | |
+| 23 | Quit Latch, passing Touch ID | It stays gone | Pass, 23 Dec 2026: stayed closed for 1 min 42 s, until opened by hand |
+| 24 | Open Latch again, log out and in, with a protected login item | Latch is running and the login item prompts | Partly, 23 Dec 2026: Latch started by itself, 48 s after macOS registered it; macOS holds login agents until login finishes. Mail, reopened by macOS, was visible until then |
 | 25 | Turn off Start at login, log out and in | Latch is not running | |
 | 26 | Unlock two protected apps, choose Lock All Now | Both hide; no prompt appears by itself | |
-| 27 | Unlock Mail, close the lid for a moment, open it | Mail is hidden | |
+| 27 | Unlock Mail, close the lid for a moment, open it | Mail is hidden | Pass, 23 Dec 2026 |
 | 28 | Repeat 5, waiting a minute before Touch ID | The message to that address still opens, in front | |

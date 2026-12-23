@@ -3,8 +3,8 @@
 A small Mac menu-bar app that asks for Touch ID before chosen apps can be used. It is for
 the times your Mac is unlocked and somebody else might sit down at it.
 
-**This is an early version.** It has been used on one Mac. Some hand checks, such as logging out
-and in and closing the lid, have not been done yet.
+**This is an early version.** It has been used on one Mac. Some hand checks have not been
+done yet, including the screen recordings that look for a brief flash of a locked app.
 
 ## What it does
 
@@ -23,6 +23,9 @@ Latch stops a casual person, not a determined one.
 
 - Someone who can use Terminal or Activity Monitor can kill it, and Login Items in System
   Settings can switch it off. Protect those three apps too.
+- It cannot start until macOS finishes logging you in, which took about 50 seconds in one test.
+  Apps that macOS reopens at login are on screen until then. To avoid that, untick "Reopen
+  windows when logging back in" when you log out.
 - It does not encrypt anything. Files, and mail in a browser, are still reachable.
 - It does not hide notifications. Turn previews off in System Settings > Notifications.
 - The Dock menu of a locked app still lists its window titles.
