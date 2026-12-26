@@ -12,9 +12,10 @@ fi
 swift build -c release --product Latch
 app=build/Latch.app
 rm -rf "$app"
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Library/LaunchAgents"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Library/LaunchAgents" "$app/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/Latch" "$app/Contents/MacOS/Latch"
 cp Resources/Info.plist "$app/Contents/Info.plist"
+cp Resources/Latch.icns "$app/Contents/Resources/"
 cp Resources/com.wyome.latch.agent.plist "$app/Contents/Library/LaunchAgents/"
 codesign --force --options runtime --sign "$identity" "$app"
 codesign --verify --strict "$app"
