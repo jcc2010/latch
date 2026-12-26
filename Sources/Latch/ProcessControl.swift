@@ -23,6 +23,7 @@ enum ProcessControl {
     static func kill(_ app: AppRef) { signal(app, SIGKILL) }
 
     static func hide(_ app: AppRef) { checked(app)?.hide() }
+    static func unhide(_ app: AppRef) { checked(app)?.unhide() }
 
     /// Goes through Launch Services: a background app cannot reliably activate another one directly.
     static func show(_ app: AppRef) {
@@ -34,16 +35,17 @@ enum ProcessControl {
         NSWorkspace.shared.openApplication(at: url, configuration: config)
     }
 
-    /// Hidden according to the app and with no window left on screen. `isHidden` alone turns
-    /// true about 50 ms before the windows leave.
-    static func isGoneFromScreen(_ app: AppRef) -> Bool {
-        guard let target = checked(app) else { return true }
-        return target.isHidden && !hasWindowOnScreen(app.pid)
+    /// Gone means hidden according to the app and with no window left on screen. `isHidden`
+    /// alone turns true about 50 ms before the windows leave, and sometimes they never do.
+    static func look(_ app: AppRef) -> HideJob.Look {
+        guard let target = checked(app) else { return .gone }
+        guard target.isHidden else { return .onScreen }
+        return hasWindowOnScreen(app.pid) ? .hiddenButOnScreen : .gone
     }
 
     /// Neither in front nor on screen.
     static func hasLeft(_ app: AppRef) -> Bool {
-        checked(app)?.isActive != true && isGoneFromScreen(app)
+        checked(app)?.isActive != true && look(app) == .gone
     }
 
     private static func hasWindowOnScreen(_ pid: pid_t) -> Bool {

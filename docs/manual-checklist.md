@@ -14,11 +14,11 @@ count frames that show app content: none on launch, at most one on activation. R
 | 6 | Open Mail; cancel the prompt | Mail is not running | |
 | 7 | Fail Touch ID three times; type the login password | The app opens | |
 | 8 | Unlock Mail, lock the screen, unlock it | Mail is hidden and still running | |
-| 9 | Click Mail in the Dock | Blank cover, then the prompt, readable above the cover; no Mail content | Partly, 23 Dec 2026, from a window log rather than a recording: the cover was up 144 ms before Mail's window (106 ms for Messages, activated by script) and came down after the window had gone. The log's longest gap was 201 ms. That the prompt is readable was not checked. Fault seen then: Lock All Now with both apps open brought up a Mail prompt nobody asked for. Fixed, checked 26 Dec 2026: Lock All Now with Messages in front made macOS activate Mail for 6 ms and nothing prompted; with Latch paused so that it heard 3.5 s late, it hid Mail again and nothing prompted |
+| 9 | Click Mail in the Dock | Blank cover, then the prompt, readable above the cover; no Mail content | Yes, 26 Dec 2026, after a fix. 23 Dec 2026, from a window log rather than a recording: the cover was up 144 ms before Mail's window (106 ms for Messages, activated by script) and came down after the window had gone. The log's longest gap was 201 ms. The prompt is readable (26 Dec 2026). Fault seen then: Lock All Now with both apps open brought up a Mail prompt nobody asked for. Fixed, checked 26 Dec 2026: Lock All Now with Messages in front made macOS activate Mail for 6 ms and nothing prompted; with Latch paused so that it heard 3.5 s late, it hid Mail again and nothing prompted. Second fault, 26 Dec 2026: Messages stayed readable behind its prompt, because macOS had marked it hidden with its window still up and ignored further requests to hide. Fixed: opened locked nine times by script, Messages was left on screen 2 times in 9 before and never after, and was never on screen without the cover |
 | 10 | Cancel that prompt | Mail still running and hidden; no second prompt by itself | |
 | 11 | Click Mail again; pass | The same windows and drafts as before | |
 | 12 | Cmd-Tab to a locked app | As 9 | |
-| 13 | Click a notification from locked Messages | As 9 | |
+| 13 | Click a notification from locked Messages or Mail | As 9 | |
 | 14 | Put Mail in full screen, choose Lock All Now | Mail leaves the screen; opening it prompts | |
 | 15 | Lock Mail; send yourself a message | It is there after unlocking | |
 | 16 | Set idle to 1 minute; touch nothing for 80 s | Unlocked apps hide | |

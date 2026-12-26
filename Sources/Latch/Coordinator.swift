@@ -41,7 +41,7 @@ final class Coordinator {
     }
 
     private func receive(_ event: LockEvent) {
-        if case .surfaced(let app) = event, hider.isSettlingAfterLock(app.pid) {
+        if case .surfaced(let app) = event, hider.isSettling(app.pid) {
             hider.hide(app, covered: false)
         } else {
             send(event)
@@ -71,11 +71,16 @@ final class Coordinator {
             ProcessControl.show(app)
         case .prompt(let id, let app):
             let authID = authenticator.prompt(reason: "unlock \(app.name)") { [weak self] success in
+                self?.hider.promptIsUp = false
                 self?.send(.authFinished(promptID: id, success: success))
             }
             shown = (id, authID)
+            hider.promptIsUp = true
         case .cancelPrompt(let id):
-            if let shown, shown.engineID == id { authenticator.cancel(shown.authID) }
+            if let shown, shown.engineID == id {
+                authenticator.cancel(shown.authID)
+                hider.promptIsUp = false
+            }
         case .recordFrozen(let apps):
             do { try record.write(apps) } catch { NSLog("Latch: could not record frozen apps: %@", "\(error)") }
         }
