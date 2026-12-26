@@ -7,14 +7,14 @@ count frames that show app content: none on launch, at most one on activation. R
 | # | Do this | Expect | Result |
 |---|---|---|---|
 | 1 | Open Latch for the first time | Settings open with the two notes above the list | |
-| 2 | With Mail closed, click it in the Dock; pass Touch ID | No Mail window before the prompt; Mail opens after | |
-| 3 | The same from Spotlight | As 2 | |
+| 2 | With Mail closed, click it in the Dock; pass Touch ID | No Mail window before the prompt; Mail opens after | Pass, 23 Dec 2026: no app content in any recorded frame before Touch ID passed, and no app window reported on screen |
+| 3 | The same from Spotlight | As 2 | Pass, 23 Dec 2026: no app content in any recorded frame before Touch ID passed, and no app window reported on screen |
 | 4 | Double-click a document of the third-party app in Finder | The document opens after Touch ID | |
 | 5 | Click a mail address in Safari, with Mail closed | A new message to that address after Touch ID | |
 | 6 | Open Mail; cancel the prompt | Mail is not running | |
 | 7 | Fail Touch ID three times; type the login password | The app opens | |
 | 8 | Unlock Mail, lock the screen, unlock it | Mail is hidden and still running | |
-| 9 | Click Mail in the Dock | Blank cover, then the prompt, readable above the cover; no Mail content | |
+| 9 | Click Mail in the Dock | Blank cover, then the prompt, readable above the cover; no Mail content | Partly, 23 Dec 2026, from a window log rather than a recording: the cover was up 144 ms before Mail's window (106 ms for Messages, activated by script) and came down after the window had gone. The log's longest gap was 201 ms. That the prompt is readable was not checked. Fault seen then: Lock All Now with both apps open brought up a Mail prompt nobody asked for. Fixed, checked 26 Dec 2026: Lock All Now with Messages in front made macOS activate Mail for 6 ms and nothing prompted; with Latch paused so that it heard 3.5 s late, it hid Mail again and nothing prompted |
 | 10 | Cancel that prompt | Mail still running and hidden; no second prompt by itself | |
 | 11 | Click Mail again; pass | The same windows and drafts as before | |
 | 12 | Cmd-Tab to a locked app | As 9 | |

@@ -42,7 +42,10 @@ public struct LockEngine {
             return [recordFrozen(), .freeze(app)] + nextPrompt()
 
         case .surfaced(let app):
-            return surfaced(app)
+            return surfaced(app, isGone: false)
+
+        case .surfacedAndGone(let app):
+            return surfaced(app, isGone: true)
 
         case .terminated(let pid):
             guard let entry = entry(pid) else { return [] }
@@ -75,7 +78,7 @@ public struct LockEngine {
 
     // MARK: event handling
 
-    private mutating func surfaced(_ app: AppRef) -> [LockAction] {
+    private mutating func surfaced(_ app: AppRef, isGone: Bool) -> [LockAction] {
         guard protected.contains(app.bundleID) else { return [] }
         switch entry(app.pid)?.state {
         case .unlocked, .frozen:
@@ -86,6 +89,8 @@ public struct LockEngine {
         case .hidden:
             break
         }
+        // Nobody is looking at it: after a lock, macOS briefly activates the next app in line.
+        if isGone { return [.hide(app)] }
         if current?.pid != app.pid, !queue.contains(app.pid) { queue.append(app.pid) }
         return [.coverAndHide(app)] + nextPrompt()
     }

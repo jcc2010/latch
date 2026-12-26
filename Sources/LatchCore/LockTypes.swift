@@ -18,6 +18,8 @@ public enum LockEvent: Sendable {
     case willLaunch(AppRef)
     /// Activated or unhidden.
     case surfaced(AppRef)
+    /// The same, noticed so late that the app has already left the front and the screen.
+    case surfacedAndGone(AppRef)
     case terminated(pid: pid_t)
     case authFinished(promptID: Int, success: Bool)
     /// Screen lock, display sleep, screen saver, session switch or idle.

@@ -235,4 +235,35 @@ final class LockEngineTests: XCTestCase {
         XCTAssertFalse(e.isLocked(notes.bundleID))
         XCTAssertTrue(e.isLocked(mail.bundleID))
     }
+
+    // MARK: late notices
+
+    /// Lock All Now hides Messages, macOS activates Mail for a moment, and the notice comes late.
+    func testLateNoticeAfterALockHidesWithoutPrompting() {
+        var e = unlockedMail()
+        _ = e.handle(.lockAllRequested)
+        XCTAssertEqual(e.handle(.surfacedAndGone(mail)), [.hide(mail)])
+        XCTAssertTrue(e.isLocked(mail.bundleID))
+        // The owner's own click afterwards still prompts.
+        XCTAssertEqual(e.handle(.surfaced(mail)), [.coverAndHide(mail), .prompt(id: 2, app: mail)])
+    }
+
+    func testLateNoticeForAnAppNotSeenBeforeLocksIt() {
+        var e = engine()
+        XCTAssertEqual(e.handle(.surfacedAndGone(mail)), [.hide(mail)])
+        XCTAssertEqual(e.handle(.surfaced(mail)), [.coverAndHide(mail), .prompt(id: 1, app: mail)])
+    }
+
+    func testLateNoticeLeavesUnlockedAndUnprotectedAppsAlone() {
+        var e = unlockedMail()
+        XCTAssertEqual(e.handle(.surfacedAndGone(mail)), [])
+        XCTAssertEqual(e.handle(.surfacedAndGone(notes)), [])
+    }
+
+    func testLateNoticeDoesNotTakeDownAPromptAlreadyShowing() {
+        var e = hiddenMail()
+        _ = e.handle(.surfaced(mail))
+        XCTAssertEqual(e.handle(.surfacedAndGone(mail)), [.hide(mail)])
+        XCTAssertEqual(e.handle(.authFinished(promptID: 1, success: true)), [.show(mail)])
+    }
 }

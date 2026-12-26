@@ -13,8 +13,14 @@ final class AppWatcher {
             }
         }
         observe(NSWorkspace.willLaunchApplicationNotification) { .willLaunch($0) }
-        observe(NSWorkspace.didActivateApplicationNotification) { .surfaced($0) }
-        observe(NSWorkspace.didUnhideApplicationNotification) { .surfaced($0) }
+        observe(NSWorkspace.didActivateApplicationNotification, Self.surfaced)
+        observe(NSWorkspace.didUnhideApplicationNotification, Self.surfaced)
         observe(NSWorkspace.didTerminateApplicationNotification) { .terminated(pid: $0.pid) }
+    }
+
+    /// A notice can wait behind other work, such as Latch's own menu closing, and arrive about
+    /// a second after the app has gone again.
+    private nonisolated static func surfaced(_ app: AppRef) -> LockEvent {
+        ProcessControl.hasLeft(app) ? .surfacedAndGone(app) : .surfaced(app)
     }
 }

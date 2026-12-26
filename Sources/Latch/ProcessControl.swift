@@ -41,6 +41,11 @@ enum ProcessControl {
         return target.isHidden && !hasWindowOnScreen(app.pid)
     }
 
+    /// Neither in front nor on screen.
+    static func hasLeft(_ app: AppRef) -> Bool {
+        checked(app)?.isActive != true && isGoneFromScreen(app)
+    }
+
     private static func hasWindowOnScreen(_ pid: pid_t) -> Bool {
         let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
             as? [[String: Any]] ?? []
