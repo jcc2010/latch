@@ -4,7 +4,7 @@ A small Mac menu-bar app that asks for Touch ID before chosen apps can be used. 
 the times your Mac is unlocked and somebody else might sit down at it.
 
 **This is an early version.** It has been used on one Mac. Some hand checks have not been
-done yet, including the screen recordings that look for a brief flash of a locked app.
+done yet; the [checklist](docs/manual-checklist.md) says which.
 
 ## What it does
 
@@ -35,17 +35,29 @@ Cancelling the prompt for an app that is just opening force-quits that app.
 
 ## Install
 
-Latch needs macOS 27. There is no download yet, so build it from source. The build script
-signs with a Developer ID Application certificate, and stops if you do not have one.
+Latch needs macOS 27.
+
+1. Download [Latch.zip](https://github.com/jcc2010/latch/releases/latest/download/Latch.zip)
+   and open it.
+2. Move Latch to your Applications folder.
+3. Open it and tick the apps to protect.
+
+The download is signed, and notarized by Apple. macOS will say it added a background item:
+that starts Latch at login and brings it back if it stops.
+
+To remove it, choose Quit Latch from the lock icon, then delete the app.
+
+Latch does not check for updates. New versions are on the
+[releases page](https://github.com/jcc2010/latch/releases).
+
+## Build from source
+
+The build script signs with a Developer ID Application certificate, and stops if you do not
+have one.
 
 ```bash
 bin/build-app --install
 ```
-
-Open Latch from Applications. macOS will say it added a background item: that starts Latch
-at login and brings it back if it stops.
-
-To remove it, choose Quit Latch from the lock icon, then delete the app.
 
 ## Tests
 
